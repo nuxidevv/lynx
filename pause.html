@@ -1,140 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#faf9ff">
+<meta name="theme-color" content="#050505">
 <meta name="robots" content="noindex, nofollow">
 <title>Lynx — ❌</title>
 <link rel="icon" type="image/png" href="/CCB74791-B712-45BA-A9A2-0A9C90BADB6A.png">
 <link rel="apple-touch-icon" href="/CCB74791-B712-45BA-A9A2-0A9C90BADB6A.png">
+
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  :root{
-    --bg:#faf9ff;
-    --text:#211b31;
-    --text-2:#6f6682;
-    --text-3:#958ba8;
-    --accent:#8b5cf6;
-  }
-  html,body{height:100%;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-    min-height:100svh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-    overflow-x:hidden;
-    overflow-y:auto;
-    position:relative;
-    -webkit-font-smoothing:antialiased;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #050505;
+  --text: #ffffff;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --accent: #3b82f6;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fond noir avec halos bleus subtils */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(37, 99, 235, .13), transparent 42%),
+    radial-gradient(ellipse at 85% 88%, rgba(59, 130, 246, .10), transparent 38%);
+  opacity: .7;
+}
+
+/* Contenu */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  margin: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 12px;
+  text-align: center;
+  overflow: visible;
+}
+
+/* Logo */
+.logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  overflow: hidden;
+  margin: 0 auto 28px;
+  position: relative;
+  background: #080808;
+  border: 1px solid rgba(59, 130, 246, .18);
+  box-shadow: 0 6px 24px rgba(37, 99, 235, .12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: scale(0.86);
+  position: relative;
+  z-index: 1;
+}
+
+/* Titre */
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+h1 .grad {
+  background: linear-gradient(120deg, #2563eb 0%, #3b82f6 45%, #60a5fa 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Description */
+p.desc {
+  font-size: 14px;
+  color: #a1a1aa;
+  line-height: 1.7;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 6px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  body {
+    padding: 18px;
   }
 
-  /* Fond clair léger */
-  .bg{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(ellipse at 18% 12%,rgba(196,181,253,.20),transparent 42%),
-               radial-gradient(ellipse at 85% 88%,rgba(221,214,254,.22),transparent 38%);
-    opacity:.55;
+  .card {
+    padding: 20px 8px;
   }
 
-  /* ========== CONTENU ========== */
-  .card{
-    position:relative;z-index:1;width:min(100%,620px);margin:auto;
-    background:transparent;border:0;border-radius:0;box-shadow:none;
-    padding:24px 12px;text-align:center;overflow:visible;
+  .logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    margin-bottom: 22px;
   }
 
-  /* Logo : corrigé pour ne plus être trop zoomé */
-  .logo{
-    width:88px;height:88px;
-    border-radius:24px;
-    overflow:hidden;
-    margin:0 auto 28px;
-    position:relative;
-    background:#06020f;
-    border:1px solid rgba(139,92,246,0.14);
-    box-shadow:0 6px 20px rgba(139,92,246,.10);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .logo img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    display:block;
-    transform:scale(0.86);
-    position:relative;
-    z-index:1;
+  .logo img {
+    transform: scale(0.86);
   }
 
-  /* Titre : espacement augmenté avec la description */
-  h1{
-    font-size:32px;
-    font-weight:800;
-    letter-spacing:-0.03em;
-    line-height:1.15;
-    color:var(--text);
-    margin-bottom:22px;
-  }
-  h1 .grad{
-    background:linear-gradient(120deg,#7c3aed 0%,#8b5cf6 45%,#a78bfa 100%);
-    background-size:200% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    color:transparent;
+  h1 {
+    font-size: clamp(25px, 7vw, 30px);
+    margin-bottom: 18px;
   }
 
-  /* Description : plus respirante */
-  p.desc{
-    font-size:14px;
-    color:var(--text-2);
-    line-height:1.7;
-    max-width:360px;
-    margin:0 auto;
-    padding:0 6px;
+  p.desc {
+    font-size: 14px;
+    max-width: 320px;
+    line-height: 1.65;
+    padding: 0 4px;
   }
+}
 
-  @media (max-width:480px){
-    body{padding:18px;}
-    .card{padding:20px 8px;}
-    .logo{
-      width:68px;
-      height:68px;
-      border-radius:20px;
-      margin-bottom:22px;
-    }
-    .logo img{transform:scale(0.86);}
-    h1{
-      font-size:clamp(25px,7vw,30px);
-      margin-bottom:18px;
-    }
-    p.desc{
-      font-size:14px;
-      max-width:320px;
-      line-height:1.65;
-      padding:0 4px;
-    }
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-      animation:none !important;
-      transition:none !important;
-    }
-  }
+}
 </style>
 </head>
+
 <body>
 
 <div class="bg" aria-hidden="true"></div>
 
 <div class="card">
+
   <div class="logo">
     <img src="/CCB74791-B712-45BA-A9A2-0A9C90BADB6A.png" alt="Lynx">
   </div>
@@ -148,6 +190,7 @@
     En raison de risques juridiques liés aux fuites de données, nous avons décidé de fermer Vortex afin d’éviter d’éventuelles poursuites judiciaires et de graves complications.
     Merci à tousse pour votre soutien.
   </p>
+
 </div>
 
 </body>
