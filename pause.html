@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#faf9ff">
+<meta name="robots" content="noindex, nofollow">
+<title>Lynx — ❌</title>
+<link rel="icon" type="image/png" href="/IMG_1298.png">
+<link rel="apple-touch-icon" href="/IMG_1298.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --bg:#faf9ff;
+    --text:#211b31;
+    --text-2:#6f6682;
+    --text-3:#958ba8;
+    --accent:#8b5cf6;
+  }
+  html,body{height:100%;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+    overflow-y:auto;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Fond clair léger */
+  .bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse at 18% 12%,rgba(196,181,253,.20),transparent 42%),
+               radial-gradient(ellipse at 85% 88%,rgba(221,214,254,.22),transparent 38%);
+    opacity:.55;
+  }
+
+  /* ========== CONTENU ========== */
+  .card{
+    position:relative;z-index:1;width:min(100%,620px);margin:auto;
+    background:transparent;border:0;border-radius:0;box-shadow:none;
+    padding:24px 12px;text-align:center;overflow:visible;
+  }
+
+  /* Logo : corrigé pour ne plus être trop zoomé */
+  .logo{
+    width:88px;height:88px;
+    border-radius:24px;
+    overflow:hidden;
+    margin:0 auto 28px;
+    position:relative;
+    background:#06020f;
+    border:1px solid rgba(139,92,246,0.14);
+    box-shadow:0 6px 20px rgba(139,92,246,.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    transform:scale(0.86);
+    position:relative;
+    z-index:1;
+  }
+
+  /* Titre : espacement augmenté avec la description */
+  h1{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.15;
+    color:var(--text);
+    margin-bottom:22px;
+  }
+  h1 .grad{
+    background:linear-gradient(120deg,#7c3aed 0%,#8b5cf6 45%,#a78bfa 100%);
+    background-size:200% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+
+  /* Description : plus respirante */
+  p.desc{
+    font-size:14px;
+    color:var(--text-2);
+    line-height:1.7;
+    max-width:360px;
+    margin:0 auto;
+    padding:0 6px;
+  }
+
+  @media (max-width:480px){
+    body{padding:18px;}
+    .card{padding:20px 8px;}
+    .logo{
+      width:68px;
+      height:68px;
+      border-radius:20px;
+      margin-bottom:22px;
+    }
+    .logo img{transform:scale(0.86);}
+    h1{
+      font-size:clamp(25px,7vw,30px);
+      margin-bottom:18px;
+    }
+    p.desc{
+      font-size:14px;
+      max-width:320px;
+      line-height:1.65;
+      padding:0 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div class="card">
+  <div class="logo">
+    <img src="/IMG_1298.png" alt="Lynx">
+  </div>
+
+  <h1>
+    Lynx ferme<br>
+    <span class="grad">ces portes.</span>
+  </h1>
+
+  <p class="desc">
+    En raison de risques juridiques liés aux fuites de données, nous avons décidé de fermer Vortex afin d’éviter d’éventuelles poursuites judiciaires et de graves complications.
+    Merci à tousse pour votre soutien.
+  </p>
+</div>
+
+</body>
+</html>
